@@ -1,0 +1,235 @@
+{
+  "evaluation_sample_rows": 2160,
+  "note": "Individual model metrics are evaluated on a stratified sample of matched rows from processed_physics.nc + processed_bgc.nc + Bathmetry.nc (May 31 \u2013 Dec 31, 2023). Because original train/test split indices were not preserved, some rows may overlap training data. Indian ARGO Float comparisons are independent real-world observations.",
+  "individual_models": {
+    "chlorophyll": {
+      "role": "primary",
+      "variable": "chl",
+      "unit": "mg/m\u00b3",
+      "n": 2160,
+      "r2": 0.9066,
+      "mae": 0.01875,
+      "rmse": 0.04173
+    },
+    "dissolved_oxygen": {
+      "role": "primary",
+      "variable": "o2",
+      "unit": "mmol/m\u00b3",
+      "n": 2160,
+      "r2": 0.9928,
+      "mae": 3.13362,
+      "rmse": 7.73408
+    },
+    "net_primary_production": {
+      "role": "primary",
+      "variable": "nppv",
+      "unit": "mg C/m\u00b3/day",
+      "n": 2160,
+      "r2": 0.7859,
+      "mae": 0.86637,
+      "rmse": 2.24086
+    },
+    "nitrate": {
+      "role": "primary",
+      "variable": "no3",
+      "unit": "mmol/m\u00b3",
+      "n": 2160,
+      "r2": 0.9961,
+      "mae": 0.46435,
+      "rmse": 0.84838
+    },
+    "phosphate": {
+      "role": "primary",
+      "variable": "po4",
+      "unit": "mmol/m\u00b3",
+      "n": 2160,
+      "r2": 0.995,
+      "mae": 0.04225,
+      "rmse": 0.08475
+    },
+    "salinity": {
+      "role": "primary",
+      "variable": "so",
+      "unit": "PSU",
+      "n": 2160,
+      "r2": 0.9619,
+      "mae": 0.10243,
+      "rmse": 0.18071
+    },
+    "silicate": {
+      "role": "primary",
+      "variable": "si",
+      "unit": "mmol/m\u00b3",
+      "n": 2160,
+      "r2": 0.9979,
+      "mae": 0.64075,
+      "rmse": 1.0491
+    },
+    "so_rf_baseline": {
+      "role": "baseline",
+      "variable": "so",
+      "unit": "PSU",
+      "n": 2160,
+      "r2": 0.8773,
+      "mae": 0.15842,
+      "rmse": 0.32424
+    },
+    "temperature": {
+      "role": "primary",
+      "variable": "thetao",
+      "unit": "\u00b0C",
+      "n": 2160,
+      "r2": 0.9946,
+      "mae": 0.35552,
+      "rmse": 0.62076
+    },
+    "thetao_rf_baseline": {
+      "role": "baseline",
+      "variable": "thetao",
+      "unit": "\u00b0C",
+      "n": 2160,
+      "r2": 0.9888,
+      "mae": 0.48064,
+      "rmse": 0.89379
+    },
+    "u_current": {
+      "role": "primary",
+      "variable": "uo",
+      "unit": "m/s",
+      "n": 2160,
+      "r2": 0.8077,
+      "mae": 0.06201,
+      "rmse": 0.0889
+    },
+    "uo_rf_baseline": {
+      "role": "baseline",
+      "variable": "uo",
+      "unit": "m/s",
+      "n": 2160,
+      "r2": 0.3534,
+      "mae": 0.10206,
+      "rmse": 0.163
+    },
+    "v_current": {
+      "role": "primary",
+      "variable": "vo",
+      "unit": "m/s",
+      "n": 2160,
+      "r2": 0.7068,
+      "mae": 0.08427,
+      "rmse": 0.11894
+    },
+    "vo_rf_baseline": {
+      "role": "baseline",
+      "variable": "vo",
+      "unit": "m/s",
+      "n": 2160,
+      "r2": 0.3828,
+      "mae": 0.10719,
+      "rmse": 0.17258
+    }
+  },
+  "coupled_4input_vs_copernicus": {
+    "sample_rows": 150,
+    "converged_count": 123,
+    "convergence_pct": 82.0,
+    "metrics": {
+      "temperature": {
+        "variable": "thetao",
+        "unit": "\u00b0C",
+        "n": 150,
+        "r2": 0.9919,
+        "mae": 0.44692,
+        "rmse": 0.73245
+      },
+      "salinity": {
+        "variable": "so",
+        "unit": "PSU",
+        "n": 150,
+        "r2": 0.9306,
+        "mae": 0.14124,
+        "rmse": 0.23797
+      },
+      "u_current": {
+        "variable": "uo",
+        "unit": "m/s",
+        "n": 150,
+        "r2": 0.7008,
+        "mae": 0.08529,
+        "rmse": 0.12564
+      },
+      "v_current": {
+        "variable": "vo",
+        "unit": "m/s",
+        "n": 150,
+        "r2": 0.5283,
+        "mae": 0.10516,
+        "rmse": 0.14813
+      },
+      "chlorophyll": {
+        "variable": "chl",
+        "unit": "mg/m\u00b3",
+        "n": 150,
+        "r2": 0.9056,
+        "mae": 0.02239,
+        "rmse": 0.04423
+      },
+      "dissolved_oxygen": {
+        "variable": "o2",
+        "unit": "mmol/m\u00b3",
+        "n": 150,
+        "r2": 0.9882,
+        "mae": 4.30116,
+        "rmse": 9.78422
+      },
+      "nitrate": {
+        "variable": "no3",
+        "unit": "mmol/m\u00b3",
+        "n": 150,
+        "r2": 0.993,
+        "mae": 0.57563,
+        "rmse": 1.05124
+      },
+      "phosphate": {
+        "variable": "po4",
+        "unit": "mmol/m\u00b3",
+        "n": 150,
+        "r2": 0.9896,
+        "mae": 0.06284,
+        "rmse": 0.1188
+      },
+      "silicate": {
+        "variable": "si",
+        "unit": "mmol/m\u00b3",
+        "n": 150,
+        "r2": 0.9938,
+        "mae": 0.9314,
+        "rmse": 1.64247
+      },
+      "net_primary_production": {
+        "variable": "nppv",
+        "unit": "mg C/m\u00b3/day",
+        "n": 150,
+        "r2": 0.7989,
+        "mae": 0.91511,
+        "rmse": 2.20467
+      }
+    }
+  },
+  "independent_argo_validation": {
+    "total_qc1_in_domain_rows": 8101,
+    "evaluated_sample_rows": 150,
+    "temperature_4input_vs_argo": {
+      "n": 150,
+      "r2": 0.9843,
+      "mae": 0.57787,
+      "rmse": 0.98937
+    },
+    "salinity_4input_vs_argo": {
+      "n": 150,
+      "r2": 0.931,
+      "mae": 0.09018,
+      "rmse": 0.19703
+    }
+  }
+}

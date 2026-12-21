@@ -1,0 +1,3045 @@
+{
+  "schema_version": "1.0.0",
+  "project": "NeelDrishti",
+  "study_region": {
+    "name": "Bay of Bengal",
+    "latitude_min": 5.0,
+    "latitude_max": 15.0,
+    "longitude_min": 80.0,
+    "longitude_max": 92.0
+  },
+  "source_environment": {
+    "python": "3.13.17",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3"
+  },
+  "models_directory": "models",
+  "original_source_directory": "SIH Model",
+  "primary_model_count": 10,
+  "baseline_model_count": 4,
+  "missing_intended_variables": [
+    {
+      "variable": "zos",
+      "display_name": "Sea Surface Height",
+      "reason": "Listed in intended project scope, but no model artifact was found in SIH Model."
+    }
+  ],
+  "encoding_notes": {
+    "season": "Inferred meteorological encoding (1=DJF [Dec-Feb], 2=MAM [Mar-May], 3=JJA [Jun-Aug], 4=SON [Sep-Nov]) verified consistent with decision-tree month/season split co-occurrence. Original preprocessing source code was not recovered.",
+    "temporal_training_domain": "Recovered tree splits span month thresholds [5.5, 11.5] (May-Dec) and day_of_year thresholds [151.5, 364.5] (May 31-Dec 31). Predictions for Jan-May (day_of_year 1-150) extrapolate outside the recovered training domain.",
+    "current_direction": "Recovered splits span [-3.1374, 3.1398], matching radians in [-pi, pi]. Convention applied: np.arctan2(vo, uo) (counterclockwise from East).",
+    "elevation": "GEBCO bathymetric elevation in meters relative to sea level (mostly negative over ocean; recovered splits [-4303.5, 16.0]).",
+    "depth": "Positive meters below sea surface (recovered splits [1.03, 832.84] m overall; NPP splits up to 317.38 m)."
+  },
+  "models": {
+    "chlorophyll": {
+      "id": "chlorophyll",
+      "display_name": "Chlorophyll-a Concentration",
+      "short_name": "chl",
+      "variable": "chl",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mg/m\u00b3",
+      "unit_verified_note": "Inferred from Copernicus chl standard unit and recovered leaf range [0.0026, 1.24].",
+      "description": "Mass concentration of chlorophyll-a in sea water estimated from spatiotemporal, bathymetric, and physical ocean features.",
+      "paired_baseline": null,
+      "filename": "chlorophyll_model.joblib",
+      "sha256": "27E9C25A0151BC29A30ED85D65C38AA1EA9130BD37AAA51844FCF51F24EA1157",
+      "file_size_bytes": 117543953,
+      "file_size_mb": 112.1,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 1632098,
+      "leaf_value_stats": {
+        "total_leaves": 816099,
+        "min": 0.002623,
+        "p01": 0.00264,
+        "p05": 0.003591,
+        "median": 0.121201,
+        "mean": 0.159413,
+        "std": 0.145919,
+        "p95": 0.448563,
+        "p99": 0.585567,
+        "max": 1.236486
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.625,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 77159
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.625,
+          "median_split": 86.0,
+          "p99_split": 91.375,
+          "max_split": 91.625,
+          "split_count": 81812
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 2.111768,
+          "median_split": 44.195959,
+          "p99_split": 662.642334,
+          "max_split": 815.023621,
+          "split_count": 26665
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 155.5,
+          "median_split": 254.0,
+          "p99_split": 360.5,
+          "max_split": 364.5,
+          "split_count": 114096
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 8.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 11040,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 5097,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4090.11,
+          "median_split": -3427.5,
+          "p99_split": -40.0,
+          "max_split": -4.5,
+          "split_count": 77579
+        },
+        "thetao": {
+          "min_split": 5.167074,
+          "p01_split": 10.768853,
+          "median_split": 17.726707,
+          "p99_split": 29.817724,
+          "max_split": 31.304026,
+          "split_count": 91650
+        },
+        "so": {
+          "min_split": 14.394818,
+          "p01_split": 32.029061,
+          "median_split": 34.879604,
+          "p99_split": 35.09705,
+          "max_split": 35.525072,
+          "split_count": 77186
+        },
+        "uo": {
+          "min_split": -1.003143,
+          "p01_split": -0.41963,
+          "median_split": 0.003357,
+          "p99_split": 0.830601,
+          "max_split": 1.68157,
+          "split_count": 65738
+        },
+        "vo": {
+          "min_split": -1.207007,
+          "p01_split": -0.581072,
+          "median_split": -0.00061,
+          "p99_split": 0.791345,
+          "max_split": 1.895199,
+          "split_count": 65232
+        },
+        "current_magnitude": {
+          "min_split": 0.000682,
+          "p01_split": 0.022061,
+          "median_split": 0.150884,
+          "p99_split": 1.214479,
+          "max_split": 1.835382,
+          "split_count": 63655
+        },
+        "current_direction": {
+          "min_split": -3.137395,
+          "p01_split": -2.987737,
+          "median_split": -0.147768,
+          "p99_split": 2.973144,
+          "max_split": 3.138144,
+          "split_count": 59090
+        }
+      },
+      "feature_importances": {
+        "depth": 0.660983,
+        "thetao": 0.18321,
+        "day_of_year": 0.032743,
+        "longitude": 0.032429,
+        "so": 0.027103,
+        "latitude": 0.017692,
+        "elevation": 0.0139,
+        "vo": 0.008743,
+        "uo": 0.007618,
+        "current_magnitude": 0.006803,
+        "current_direction": 0.005654,
+        "month": 0.001593,
+        "season": 0.001528
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 93.25,
+        "mmap_load_sec": 0.8008
+      }
+    },
+    "dissolved_oxygen": {
+      "id": "dissolved_oxygen",
+      "display_name": "Dissolved Oxygen",
+      "short_name": "o2",
+      "variable": "o2",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mmol/m\u00b3",
+      "unit_verified_note": "Inferred from Copernicus o2 standard unit and recovered leaf range [1.05, 218.51] consistent with Bay of Bengal surface (~205) to OMZ (~2).",
+      "description": "Mole concentration of dissolved molecular oxygen in sea water estimated from spatiotemporal, bathymetric, and physical ocean features.",
+      "paired_baseline": null,
+      "filename": "dissolved_oxygen_model.joblib",
+      "sha256": "E4793D957AA49CE41AA18D359212F2147FE0EC89E23B7EA1B722C1496EC2FB46",
+      "file_size_bytes": 95175569,
+      "file_size_mb": 90.77,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 1321426,
+      "leaf_value_stats": {
+        "total_leaves": 660763,
+        "min": 1.046793,
+        "p01": 2.345866,
+        "p05": 6.130895,
+        "median": 93.223402,
+        "mean": 99.76884,
+        "std": 73.958881,
+        "p95": 201.001104,
+        "p99": 204.860696,
+        "max": 218.513262
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.625,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 63772
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.625,
+          "median_split": 86.375,
+          "p99_split": 91.5,
+          "max_split": 91.625,
+          "split_count": 73629
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 4.498321,
+          "median_split": 73.316422,
+          "p99_split": 662.642334,
+          "max_split": 815.023621,
+          "split_count": 28601
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 155.5,
+          "median_split": 257.0,
+          "p99_split": 361.5,
+          "max_split": 364.5,
+          "split_count": 90304
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 8.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 10126,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 5717,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4090.5,
+          "median_split": -3428.75,
+          "p99_split": -63.0,
+          "max_split": -4.5,
+          "split_count": 58368
+        },
+        "thetao": {
+          "min_split": 3.326441,
+          "p01_split": 7.073269,
+          "median_split": 24.090549,
+          "p99_split": 30.231727,
+          "max_split": 31.368481,
+          "split_count": 69991
+        },
+        "so": {
+          "min_split": 17.104862,
+          "p01_split": 31.584254,
+          "median_split": 34.762108,
+          "p99_split": 35.111263,
+          "max_split": 35.688345,
+          "split_count": 62038
+        },
+        "uo": {
+          "min_split": -0.98117,
+          "p01_split": -0.431123,
+          "median_split": -0.001831,
+          "p99_split": 0.571612,
+          "max_split": 1.1124,
+          "split_count": 52235
+        },
+        "vo": {
+          "min_split": -1.163671,
+          "p01_split": -0.522257,
+          "median_split": 0.004883,
+          "p99_split": 0.747093,
+          "max_split": 1.586352,
+          "split_count": 52163
+        },
+        "current_magnitude": {
+          "min_split": 0.000965,
+          "p01_split": 0.017678,
+          "median_split": 0.178949,
+          "p99_split": 0.878812,
+          "max_split": 1.614593,
+          "split_count": 48266
+        },
+        "current_direction": {
+          "min_split": -3.122208,
+          "p01_split": -2.986543,
+          "median_split": -0.220549,
+          "p99_split": 2.962864,
+          "max_split": 3.139775,
+          "split_count": 45453
+        }
+      },
+      "feature_importances": {
+        "thetao": 0.954742,
+        "depth": 0.02625,
+        "latitude": 0.004836,
+        "day_of_year": 0.003844,
+        "longitude": 0.003555,
+        "vo": 0.00146,
+        "so": 0.001353,
+        "elevation": 0.00113,
+        "uo": 0.000973,
+        "current_direction": 0.000738,
+        "current_magnitude": 0.00068,
+        "month": 0.000228,
+        "season": 0.000211
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 94.37,
+        "mmap_load_sec": 0.6552
+      }
+    },
+    "net_primary_production": {
+      "id": "net_primary_production",
+      "display_name": "Net Primary Production",
+      "short_name": "nppv",
+      "variable": "nppv",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mg C/m\u00b3/day",
+      "unit_verified_note": "Inferred from Copernicus nppv standard unit and recovered leaf range [0.0, 73.34].",
+      "description": "Net primary production of biomass expressed as carbon per unit volume per day.",
+      "paired_baseline": null,
+      "filename": "net_primary_production_model.joblib",
+      "sha256": "2ED5AC1827029DC6D8BF9D6DCB8F6017C0E9198FC58C6D6DA1384EC54412D406",
+      "file_size_bytes": 93032561,
+      "file_size_mb": 88.72,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 1291662,
+      "leaf_value_stats": {
+        "total_leaves": 645881,
+        "min": 0.0,
+        "p01": 0.00084,
+        "p05": 0.00985,
+        "median": 2.813597,
+        "mean": 5.38093,
+        "std": 7.276527,
+        "p95": 19.887077,
+        "p99": 33.831988,
+        "max": 73.342224
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.5,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 58495
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.375,
+          "median_split": 86.125,
+          "p99_split": 91.375,
+          "max_split": 91.625,
+          "split_count": 63674
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 1.030808,
+          "median_split": 28.716431,
+          "p99_split": 242.014258,
+          "max_split": 317.375168,
+          "split_count": 29333
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 154.5,
+          "median_split": 251.5,
+          "p99_split": 361.0,
+          "max_split": 364.5,
+          "split_count": 90447
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 9.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 7655,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 3637,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4088.5,
+          "median_split": -3432.0,
+          "p99_split": -24.0,
+          "max_split": -4.5,
+          "split_count": 57812
+        },
+        "thetao": {
+          "min_split": 6.31225,
+          "p01_split": 12.973773,
+          "median_split": 25.19654,
+          "p99_split": 30.289678,
+          "max_split": 31.368481,
+          "split_count": 71973
+        },
+        "so": {
+          "min_split": 14.524522,
+          "p01_split": 31.521516,
+          "median_split": 34.696495,
+          "p99_split": 35.101627,
+          "max_split": 35.517441,
+          "split_count": 61732
+        },
+        "uo": {
+          "min_split": -0.979339,
+          "p01_split": -0.491726,
+          "median_split": -0.003662,
+          "p99_split": 0.880038,
+          "max_split": 1.705985,
+          "split_count": 51739
+        },
+        "vo": {
+          "min_split": -1.183203,
+          "p01_split": -0.614948,
+          "median_split": -0.002747,
+          "p99_split": 0.869124,
+          "max_split": 1.839961,
+          "split_count": 52039
+        },
+        "current_magnitude": {
+          "min_split": 0.002465,
+          "p01_split": 0.029441,
+          "median_split": 0.192496,
+          "p99_split": 1.319367,
+          "max_split": 1.834603,
+          "split_count": 49463
+        },
+        "current_direction": {
+          "min_split": -3.137437,
+          "p01_split": -3.001589,
+          "median_split": -0.219796,
+          "p99_split": 2.99007,
+          "max_split": 3.139335,
+          "split_count": 47782
+        }
+      },
+      "feature_importances": {
+        "depth": 0.483241,
+        "so": 0.133678,
+        "thetao": 0.083299,
+        "day_of_year": 0.068278,
+        "elevation": 0.065065,
+        "longitude": 0.05074,
+        "latitude": 0.029025,
+        "uo": 0.027607,
+        "vo": 0.021456,
+        "current_direction": 0.016825,
+        "current_magnitude": 0.015419,
+        "season": 0.002726,
+        "month": 0.00264
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 46.68,
+        "mmap_load_sec": 0.3675
+      }
+    },
+    "nitrate": {
+      "id": "nitrate",
+      "display_name": "Nitrate Concentration",
+      "short_name": "no3",
+      "variable": "no3",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mmol/m\u00b3",
+      "unit_verified_note": "Inferred from Copernicus no3 standard unit and recovered leaf range [0.0, 39.72].",
+      "description": "Mole concentration of nitrate in sea water estimated from spatiotemporal, bathymetric, and physical ocean features.",
+      "paired_baseline": null,
+      "filename": "nitrate_model.joblib",
+      "sha256": "E763E3A731C278CCFB2015ABD5C477061007ADC7E84EB27B6468A32753251684",
+      "file_size_bytes": 145464401,
+      "file_size_mb": 138.73,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 2019882,
+      "leaf_value_stats": {
+        "total_leaves": 1009991,
+        "min": 3e-06,
+        "p01": 0.004532,
+        "p05": 0.229727,
+        "median": 16.980648,
+        "mean": 18.080382,
+        "std": 12.096992,
+        "p95": 37.957065,
+        "p99": 39.114559,
+        "max": 39.718113
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.625,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 89702
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.625,
+          "median_split": 86.375,
+          "p99_split": 91.625,
+          "max_split": 91.625,
+          "split_count": 112115
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 5.841697,
+          "median_split": 114.015141,
+          "p99_split": 596.659149,
+          "max_split": 815.023621,
+          "split_count": 36610
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 156.5,
+          "median_split": 258.5,
+          "p99_split": 359.5,
+          "max_split": 364.5,
+          "split_count": 134940
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 9.0,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 19315,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 12217,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4089.0,
+          "median_split": -3407.0,
+          "p99_split": -859.5,
+          "max_split": -4.5,
+          "split_count": 92815
+        },
+        "thetao": {
+          "min_split": 3.323511,
+          "p01_split": 7.185366,
+          "median_split": 13.436415,
+          "p99_split": 29.66042,
+          "max_split": 31.114323,
+          "split_count": 113500
+        },
+        "so": {
+          "min_split": 17.445906,
+          "p01_split": 32.047288,
+          "median_split": 34.966583,
+          "p99_split": 35.093234,
+          "max_split": 35.688345,
+          "split_count": 90375
+        },
+        "uo": {
+          "min_split": -0.98117,
+          "p01_split": -0.37362,
+          "median_split": 0.002747,
+          "p99_split": 0.522782,
+          "max_split": 1.125523,
+          "split_count": 81489
+        },
+        "vo": {
+          "min_split": -1.022065,
+          "p01_split": -0.396741,
+          "median_split": 0.006409,
+          "p99_split": 0.668661,
+          "max_split": 1.658681,
+          "split_count": 78837
+        },
+        "current_magnitude": {
+          "min_split": 0.001856,
+          "p01_split": 0.018343,
+          "median_split": 0.11894,
+          "p99_split": 0.77931,
+          "max_split": 1.820513,
+          "split_count": 76577
+        },
+        "current_direction": {
+          "min_split": -3.127333,
+          "p01_split": -2.976567,
+          "median_split": 0.046036,
+          "p99_split": 2.98082,
+          "max_split": 3.136715,
+          "split_count": 71399
+        }
+      },
+      "feature_importances": {
+        "thetao": 0.856405,
+        "depth": 0.107992,
+        "latitude": 0.024575,
+        "longitude": 0.004905,
+        "day_of_year": 0.002024,
+        "elevation": 0.001187,
+        "so": 0.000664,
+        "vo": 0.0006,
+        "uo": 0.000568,
+        "current_magnitude": 0.000404,
+        "current_direction": 0.000367,
+        "season": 0.00016,
+        "month": 0.00015
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 45.79,
+        "mmap_load_sec": 0.4941
+      }
+    },
+    "phosphate": {
+      "id": "phosphate",
+      "display_name": "Phosphate Concentration",
+      "short_name": "po4",
+      "variable": "po4",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mmol/m\u00b3",
+      "unit_verified_note": "Inferred from Copernicus po4 standard unit and recovered leaf range [0.0, 3.01].",
+      "description": "Mole concentration of phosphate in sea water estimated from spatiotemporal, bathymetric, and physical ocean features.",
+      "paired_baseline": null,
+      "filename": "phosphate_model.joblib",
+      "sha256": "4C8D568EB884161B8AA6439CC88B361A7213266E30B456B71632F19BA1BE5CF1",
+      "file_size_bytes": 155690849,
+      "file_size_mb": 148.48,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 2161916,
+      "leaf_value_stats": {
+        "total_leaves": 1081008,
+        "min": 5.3e-05,
+        "p01": 0.008018,
+        "p05": 0.044279,
+        "median": 1.937172,
+        "mean": 1.618971,
+        "std": 1.040849,
+        "p95": 2.866749,
+        "p99": 2.937319,
+        "max": 3.005148
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.625,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 102486
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.625,
+          "median_split": 86.375,
+          "p99_split": 91.375,
+          "max_split": 91.625,
+          "split_count": 127525
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 3.904022,
+          "median_split": 91.985371,
+          "p99_split": 815.023621,
+          "max_split": 815.023621,
+          "split_count": 39190
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 157.0,
+          "median_split": 258.0,
+          "p99_split": 360.0,
+          "max_split": 364.5,
+          "split_count": 145465
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 9.0,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 18271,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 11695,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4099.375,
+          "median_split": -3423.0,
+          "p99_split": -192.5,
+          "max_split": -4.5,
+          "split_count": 95726
+        },
+        "thetao": {
+          "min_split": 3.306299,
+          "p01_split": 7.361412,
+          "median_split": 18.051546,
+          "p99_split": 29.731944,
+          "max_split": 31.304026,
+          "split_count": 120171
+        },
+        "so": {
+          "min_split": 17.029327,
+          "p01_split": 31.706694,
+          "median_split": 34.866634,
+          "p99_split": 35.10239,
+          "max_split": 35.688345,
+          "split_count": 99712
+        },
+        "uo": {
+          "min_split": -0.8652,
+          "p01_split": -0.389111,
+          "median_split": 0.005188,
+          "p99_split": 0.608539,
+          "max_split": 1.698355,
+          "split_count": 86783
+        },
+        "vo": {
+          "min_split": -1.14597,
+          "p01_split": -0.438792,
+          "median_split": 0.009461,
+          "p99_split": 0.674459,
+          "max_split": 1.641591,
+          "split_count": 84322
+        },
+        "current_magnitude": {
+          "min_split": 0.000432,
+          "p01_split": 0.018418,
+          "median_split": 0.15024,
+          "p99_split": 0.88376,
+          "max_split": 1.66774,
+          "split_count": 76937
+        },
+        "current_direction": {
+          "min_split": -3.130075,
+          "p01_split": -2.96526,
+          "median_split": -0.141824,
+          "p99_split": 2.947179,
+          "max_split": 3.136299,
+          "split_count": 72625
+        }
+      },
+      "feature_importances": {
+        "thetao": 0.928877,
+        "depth": 0.057272,
+        "latitude": 0.004259,
+        "day_of_year": 0.002572,
+        "longitude": 0.002365,
+        "so": 0.001035,
+        "vo": 0.000905,
+        "elevation": 0.000743,
+        "uo": 0.000672,
+        "current_direction": 0.000485,
+        "current_magnitude": 0.000484,
+        "season": 0.000176,
+        "month": 0.000156
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 90.6,
+        "mmap_load_sec": 0.9257
+      }
+    },
+    "salinity": {
+      "id": "salinity",
+      "display_name": "Sea Water Salinity",
+      "short_name": "so",
+      "variable": "so",
+      "category": "physical",
+      "role": "primary",
+      "unit": "PSU",
+      "unit_verified_note": "Inferred from Copernicus so standard unit (PSU / g\u00b7kg\u207b\u00b9) and recovered leaf range [28.17, 35.62] consistent with Bay of Bengal salinity.",
+      "description": "Practical salinity of sea water estimated from spatiotemporal, bathymetric, and biogeochemical features.",
+      "paired_baseline": "so_rf_baseline.joblib",
+      "filename": "salinity_model.joblib",
+      "sha256": "DD6B6F0D16411E6E6CF02AAAAE529D71F905522DC2B9311C0CB9D287247FDD28",
+      "file_size_bytes": 131579313,
+      "file_size_mb": 125.48,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 132688,
+      "total_tree_nodes": 1827034,
+      "leaf_value_stats": {
+        "total_leaves": 913567,
+        "min": 28.167058,
+        "p01": 31.354717,
+        "p05": 32.201823,
+        "median": 34.050264,
+        "mean": 33.902755,
+        "std": 0.985837,
+        "p95": 35.025585,
+        "p99": 35.110019,
+        "max": 35.618915
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.25,
+          "median_split": 10.0,
+          "p99_split": 14.75,
+          "max_split": 14.875,
+          "split_count": 99740
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.375,
+          "median_split": 86.625,
+          "p99_split": 91.708332,
+          "max_split": 91.875,
+          "split_count": 104407
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 29.822781,
+          "p99_split": 497.513321,
+          "max_split": 832.836212,
+          "split_count": 35981
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 155.5,
+          "median_split": 268.0,
+          "p99_split": 362.5,
+          "max_split": 364.5,
+          "split_count": 120108
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 8.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 8555,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 4025,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4303.5,
+          "p01_split": -4134.5,
+          "median_split": -3366.5,
+          "p99_split": -30.0,
+          "max_split": 16.0,
+          "split_count": 92692
+        },
+        "chl": {
+          "min_split": 0.001311,
+          "p01_split": 0.002623,
+          "median_split": 0.116298,
+          "p99_split": 0.61594,
+          "max_split": 0.857497,
+          "split_count": 76631
+        },
+        "o2": {
+          "min_split": 0.763037,
+          "p01_split": 1.083322,
+          "median_split": 198.057915,
+          "p99_split": 205.125364,
+          "max_split": 216.97995,
+          "split_count": 78466
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 6e-06,
+          "median_split": 0.413894,
+          "p99_split": 39.496965,
+          "max_split": 39.863935,
+          "split_count": 72654
+        },
+        "po4": {
+          "min_split": 4.2e-05,
+          "p01_split": 7.8e-05,
+          "median_split": 0.133425,
+          "p99_split": 2.929093,
+          "max_split": 2.999504,
+          "split_count": 72797
+        },
+        "si": {
+          "min_split": 0.901637,
+          "p01_split": 1.714155,
+          "median_split": 3.143166,
+          "p99_split": 86.846116,
+          "max_split": 91.302864,
+          "split_count": 83945
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.000341,
+          "median_split": 3.075864,
+          "p99_split": 30.665448,
+          "max_split": 59.612736,
+          "split_count": 63466
+        }
+      },
+      "feature_importances": {
+        "o2": 0.666245,
+        "longitude": 0.090558,
+        "po4": 0.071372,
+        "day_of_year": 0.056561,
+        "depth": 0.035205,
+        "latitude": 0.026525,
+        "si": 0.019878,
+        "elevation": 0.010804,
+        "nppv": 0.010249,
+        "no3": 0.00712,
+        "chl": 0.004235,
+        "month": 0.000896,
+        "season": 0.00035
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 91.58,
+        "mmap_load_sec": 0.8577
+      }
+    },
+    "silicate": {
+      "id": "silicate",
+      "display_name": "Silicate Concentration",
+      "short_name": "si",
+      "variable": "si",
+      "category": "biogeochemical",
+      "role": "primary",
+      "unit": "mmol/m\u00b3",
+      "unit_verified_note": "Inferred from Copernicus si standard unit and recovered leaf range [1.25, 84.99].",
+      "description": "Mole concentration of silicate in sea water estimated from spatiotemporal, bathymetric, and physical ocean features.",
+      "paired_baseline": null,
+      "filename": "silicate_model.joblib",
+      "sha256": "5323344EC9E16E2D10478ED68A27845366135AD20017AE170EC71346379AB852",
+      "file_size_bytes": 160485761,
+      "file_size_mb": 153.05,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "thetao",
+        "so",
+        "uo",
+        "vo",
+        "current_magnitude",
+        "current_direction"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 144648,
+      "total_tree_nodes": 2228512,
+      "leaf_value_stats": {
+        "total_leaves": 1114306,
+        "min": 1.244512,
+        "p01": 2.498679,
+        "p05": 3.232408,
+        "median": 29.480138,
+        "mean": 32.984174,
+        "std": 23.407612,
+        "p95": 75.655665,
+        "p99": 81.156747,
+        "max": 84.986546
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.375,
+          "p01_split": 5.375,
+          "median_split": 9.375,
+          "p99_split": 14.625,
+          "max_split": 14.625,
+          "split_count": 104851
+        },
+        "longitude": {
+          "min_split": 80.375,
+          "p01_split": 80.625,
+          "median_split": 86.375,
+          "p99_split": 91.5,
+          "max_split": 91.625,
+          "split_count": 130302
+        },
+        "depth": {
+          "min_split": 1.030808,
+          "p01_split": 4.049444,
+          "median_split": 102.535797,
+          "p99_split": 662.642334,
+          "max_split": 815.023621,
+          "split_count": 26471
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 156.0,
+          "median_split": 262.5,
+          "p99_split": 360.0,
+          "max_split": 364.5,
+          "split_count": 160899
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 9.0,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 17705,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 9539,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4263.5,
+          "p01_split": -4080.0,
+          "median_split": -3443.5,
+          "p99_split": -1164.0,
+          "max_split": -4.5,
+          "split_count": 101474
+        },
+        "thetao": {
+          "min_split": 3.323145,
+          "p01_split": 7.03119,
+          "median_split": 12.271829,
+          "p99_split": 29.690678,
+          "max_split": 31.169255,
+          "split_count": 125439
+        },
+        "so": {
+          "min_split": 17.236092,
+          "p01_split": 31.701338,
+          "median_split": 34.979553,
+          "p99_split": 35.09705,
+          "max_split": 35.688345,
+          "split_count": 99432
+        },
+        "uo": {
+          "min_split": -0.83224,
+          "p01_split": -0.314951,
+          "median_split": 0.002441,
+          "p99_split": 0.351946,
+          "max_split": 0.976592,
+          "split_count": 90379
+        },
+        "vo": {
+          "min_split": -0.888089,
+          "p01_split": -0.333262,
+          "median_split": 0.007324,
+          "p99_split": 0.506186,
+          "max_split": 1.452681,
+          "split_count": 87639
+        },
+        "current_magnitude": {
+          "min_split": 0.002047,
+          "p01_split": 0.016627,
+          "median_split": 0.106479,
+          "p99_split": 0.614067,
+          "max_split": 1.575601,
+          "split_count": 82021
+        },
+        "current_direction": {
+          "min_split": -3.137005,
+          "p01_split": -2.948423,
+          "median_split": -0.008885,
+          "p99_split": 2.953476,
+          "max_split": 3.136438,
+          "split_count": 78055
+        }
+      },
+      "feature_importances": {
+        "depth": 0.913835,
+        "thetao": 0.078961,
+        "latitude": 0.002932,
+        "day_of_year": 0.001228,
+        "longitude": 0.001223,
+        "so": 0.00054,
+        "elevation": 0.000292,
+        "vo": 0.000259,
+        "uo": 0.000246,
+        "current_direction": 0.000171,
+        "current_magnitude": 0.000152,
+        "season": 9.5e-05,
+        "month": 6.6e-05
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 101.77,
+        "mmap_load_sec": 0.9434
+      }
+    },
+    "so_rf_baseline": {
+      "id": "so_rf_baseline",
+      "display_name": "Sea Water Salinity (RF Baseline)",
+      "short_name": "so_base",
+      "variable": "so",
+      "category": "physical",
+      "role": "baseline",
+      "unit": "PSU",
+      "unit_verified_note": "Baseline RF model trained on 94,880 samples (vs. 132,688 in salinity_model.joblib).",
+      "description": "Earlier Random Forest baseline for sea water salinity.",
+      "paired_primary": "salinity_model.joblib",
+      "filename": "so_rf_baseline.joblib",
+      "sha256": "F025C1E4F996A13D5A9C3DF277731C9F1B4D6E0925D88848CA71A0F42FF4C515",
+      "file_size_bytes": 107588049,
+      "file_size_mb": 102.6,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 94880,
+      "total_tree_nodes": 1493822,
+      "leaf_value_stats": {
+        "total_leaves": 746961,
+        "min": 31.298868,
+        "p01": 32.371921,
+        "p05": 32.741783,
+        "median": 34.247871,
+        "mean": 34.102453,
+        "std": 0.798659,
+        "p95": 35.035249,
+        "p99": 35.148549,
+        "max": 35.623493
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.208333,
+          "median_split": 9.958333,
+          "p99_split": 14.75,
+          "max_split": 14.875,
+          "split_count": 83213
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.375,
+          "median_split": 86.208332,
+          "p99_split": 91.666668,
+          "max_split": 91.875,
+          "split_count": 84361
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 31.939441,
+          "p99_split": 497.513321,
+          "max_split": 832.836212,
+          "split_count": 27935
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 153.5,
+          "median_split": 217.0,
+          "p99_split": 270.5,
+          "max_split": 272.5,
+          "split_count": 101149
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 7.5,
+          "p99_split": 8.5,
+          "max_split": 8.5,
+          "split_count": 5994,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5
+          ]
+        },
+        "season": {
+          "min_split": 2.5,
+          "p01_split": 2.5,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 1876,
+          "unique_thresholds": [
+            2.5,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4296.5,
+          "p01_split": -4181.0,
+          "median_split": -3396.5,
+          "p99_split": -30.0,
+          "max_split": 6.5,
+          "split_count": 76139
+        },
+        "chl": {
+          "min_split": 0.001312,
+          "p01_split": 0.002625,
+          "median_split": 0.120529,
+          "p99_split": 0.590639,
+          "max_split": 0.836048,
+          "split_count": 63248
+        },
+        "o2": {
+          "min_split": 0.604397,
+          "p01_split": 1.056652,
+          "median_split": 197.495296,
+          "p99_split": 206.016167,
+          "max_split": 217.530609,
+          "split_count": 63740
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 2.2e-05,
+          "median_split": 0.44153,
+          "p99_split": 39.507974,
+          "max_split": 39.860882,
+          "split_count": 57338
+        },
+        "po4": {
+          "min_split": 4.2e-05,
+          "p01_split": 7.1e-05,
+          "median_split": 0.143693,
+          "p99_split": 2.930283,
+          "max_split": 2.999821,
+          "split_count": 60850
+        },
+        "si": {
+          "min_split": 1.012369,
+          "p01_split": 1.669344,
+          "median_split": 3.231839,
+          "p99_split": 86.801514,
+          "max_split": 91.096252,
+          "split_count": 68819
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.000207,
+          "median_split": 3.197919,
+          "p99_split": 34.103593,
+          "max_split": 64.688231,
+          "split_count": 52199
+        }
+      },
+      "feature_importances": {
+        "o2": 0.66426,
+        "si": 0.100841,
+        "longitude": 0.056461,
+        "po4": 0.05425,
+        "latitude": 0.031977,
+        "nppv": 0.028801,
+        "day_of_year": 0.024366,
+        "depth": 0.016243,
+        "elevation": 0.014121,
+        "no3": 0.004256,
+        "chl": 0.003977,
+        "month": 0.000356,
+        "season": 9.2e-05
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 94.47,
+        "mmap_load_sec": 0.7564
+      }
+    },
+    "temperature": {
+      "id": "temperature",
+      "display_name": "Sea Water Temperature",
+      "short_name": "thetao",
+      "variable": "thetao",
+      "category": "physical",
+      "role": "primary",
+      "unit": "\u00b0C",
+      "unit_verified_note": "Inferred from Copernicus thetao standard unit and recovered leaf range [6.17, 31.92] consistent with Bay of Bengal water temperatures (0\u2013833 m).",
+      "description": "Potential temperature of sea water estimated from spatiotemporal, bathymetric, and biogeochemical features.",
+      "paired_baseline": "thetao_rf_baseline.joblib",
+      "filename": "temperature_model.joblib",
+      "sha256": "C970E2270ECBE781825FB93B15BEF6BD491D1A9EB56B47CE375DB1083B2E0273",
+      "file_size_bytes": 135512529,
+      "file_size_mb": 129.23,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 132688,
+      "total_tree_nodes": 1881662,
+      "leaf_value_stats": {
+        "total_leaves": 940881,
+        "min": 6.170202,
+        "p01": 7.130059,
+        "p05": 8.129619,
+        "median": 19.635701,
+        "mean": 19.513966,
+        "std": 7.765191,
+        "p95": 29.690099,
+        "p99": 30.497408,
+        "max": 31.916593
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.291667,
+          "median_split": 10.208333,
+          "p99_split": 14.75,
+          "max_split": 14.875,
+          "split_count": 100942
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.458336,
+          "median_split": 85.333332,
+          "p99_split": 91.625,
+          "max_split": 91.875,
+          "split_count": 117458
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 43.858871,
+          "p99_split": 703.449951,
+          "max_split": 832.836212,
+          "split_count": 20294
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 155.5,
+          "median_split": 268.0,
+          "p99_split": 362.0,
+          "max_split": 364.5,
+          "split_count": 123522
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 6.5,
+          "median_split": 9.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 11362,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 5807,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4285.0,
+          "p01_split": -4109.5,
+          "median_split": -3433.5,
+          "p99_split": -49.0,
+          "max_split": 16.0,
+          "split_count": 93794
+        },
+        "chl": {
+          "min_split": 0.001312,
+          "p01_split": 0.002623,
+          "median_split": 0.092281,
+          "p99_split": 0.597834,
+          "max_split": 0.884404,
+          "split_count": 84932
+        },
+        "o2": {
+          "min_split": 0.501395,
+          "p01_split": 1.020296,
+          "median_split": 21.736994,
+          "p99_split": 204.580582,
+          "max_split": 215.822037,
+          "split_count": 80563
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 2.9e-05,
+          "median_split": 12.27043,
+          "p99_split": 39.475953,
+          "max_split": 39.863672,
+          "split_count": 85948
+        },
+        "po4": {
+          "min_split": 2.6e-05,
+          "p01_split": 7.5e-05,
+          "median_split": 1.875843,
+          "p99_split": 2.961751,
+          "max_split": 3.001686,
+          "split_count": 72565
+        },
+        "si": {
+          "min_split": 0.892358,
+          "p01_split": 1.930378,
+          "median_split": 13.791515,
+          "p99_split": 87.016979,
+          "max_split": 91.302864,
+          "split_count": 87014
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 2.1e-05,
+          "median_split": 0.570212,
+          "p99_split": 31.17157,
+          "max_split": 71.942478,
+          "split_count": 56580
+        }
+      },
+      "feature_importances": {
+        "depth": 0.676847,
+        "si": 0.237666,
+        "chl": 0.033396,
+        "po4": 0.028695,
+        "o2": 0.011572,
+        "nppv": 0.006149,
+        "day_of_year": 0.001473,
+        "longitude": 0.001387,
+        "latitude": 0.001342,
+        "no3": 0.000644,
+        "elevation": 0.000601,
+        "month": 0.000146,
+        "season": 8.2e-05
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 85.56,
+        "mmap_load_sec": 0.8365
+      }
+    },
+    "thetao_rf_baseline": {
+      "id": "thetao_rf_baseline",
+      "display_name": "Sea Water Temperature (RF Baseline)",
+      "short_name": "thetao_base",
+      "variable": "thetao",
+      "category": "physical",
+      "role": "baseline",
+      "unit": "\u00b0C",
+      "unit_verified_note": "Baseline RF model trained on 94,880 samples (vs. 132,688 in temperature_model.joblib).",
+      "description": "Earlier Random Forest baseline for sea water potential temperature.",
+      "paired_primary": "temperature_model.joblib",
+      "filename": "thetao_rf_baseline.joblib",
+      "sha256": "28D36711C68FFEB4956125AF4CCFC2C3880EB84FCDEA87A6964C1DACC59FC13B",
+      "file_size_bytes": 112057089,
+      "file_size_mb": 106.87,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 94880,
+      "total_tree_nodes": 1555892,
+      "leaf_value_stats": {
+        "total_leaves": 777996,
+        "min": 6.385784,
+        "p01": 7.087068,
+        "p05": 8.068938,
+        "median": 20.227688,
+        "mean": 19.719331,
+        "std": 7.89013,
+        "p95": 29.714475,
+        "p99": 30.478561,
+        "max": 31.930631
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.25,
+          "median_split": 10.166667,
+          "p99_split": 14.791667,
+          "max_split": 14.875,
+          "split_count": 85381
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.458332,
+          "median_split": 85.458332,
+          "p99_split": 91.625,
+          "max_split": 91.875,
+          "split_count": 95031
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 3.232582,
+          "median_split": 43.858871,
+          "p99_split": 703.449951,
+          "max_split": 832.836212,
+          "split_count": 16445
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 154.5,
+          "median_split": 214.5,
+          "p99_split": 270.5,
+          "max_split": 272.5,
+          "split_count": 102179
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 7.5,
+          "p99_split": 8.5,
+          "max_split": 8.5,
+          "split_count": 7321,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5
+          ]
+        },
+        "season": {
+          "min_split": 2.5,
+          "p01_split": 2.5,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 2158,
+          "unique_thresholds": [
+            2.5,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4287.5,
+          "p01_split": -4120.5,
+          "median_split": -3435.0,
+          "p99_split": -41.36,
+          "max_split": 14.5,
+          "split_count": 81773
+        },
+        "chl": {
+          "min_split": 0.001312,
+          "p01_split": 0.002625,
+          "median_split": 0.095724,
+          "p99_split": 0.584675,
+          "max_split": 0.846536,
+          "split_count": 71341
+        },
+        "o2": {
+          "min_split": 0.501395,
+          "p01_split": 1.01401,
+          "median_split": 24.162418,
+          "p99_split": 206.308763,
+          "max_split": 216.521301,
+          "split_count": 66319
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 3.3e-05,
+          "median_split": 11.91166,
+          "p99_split": 39.47748,
+          "max_split": 39.863832,
+          "split_count": 69377
+        },
+        "po4": {
+          "min_split": 2.5e-05,
+          "p01_split": 0.000119,
+          "median_split": 1.825369,
+          "p99_split": 2.959302,
+          "max_split": 2.999524,
+          "split_count": 62122
+        },
+        "si": {
+          "min_split": 0.789725,
+          "p01_split": 1.760138,
+          "median_split": 13.450253,
+          "p99_split": 87.445366,
+          "max_split": 91.72884,
+          "split_count": 71667
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 2.6e-05,
+          "median_split": 0.72298,
+          "p99_split": 30.997604,
+          "max_split": 62.604202,
+          "split_count": 46782
+        }
+      },
+      "feature_importances": {
+        "depth": 0.912961,
+        "po4": 0.027643,
+        "chl": 0.021971,
+        "nppv": 0.013812,
+        "si": 0.012131,
+        "no3": 0.0048,
+        "o2": 0.001913,
+        "longitude": 0.001716,
+        "day_of_year": 0.00127,
+        "latitude": 0.000921,
+        "elevation": 0.000735,
+        "month": 0.000115,
+        "season": 1.1e-05
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 80.88,
+        "mmap_load_sec": 0.801
+      }
+    },
+    "u_current": {
+      "id": "u_current",
+      "display_name": "Eastward Ocean Current",
+      "short_name": "uo",
+      "variable": "uo",
+      "category": "physical",
+      "role": "primary",
+      "unit": "m/s",
+      "unit_verified_note": "Inferred from Copernicus uo standard unit and recovered leaf range [-1.17, 1.93].",
+      "description": "Zonal (eastward) ocean current velocity estimated from spatiotemporal, bathymetric, and biogeochemical features.",
+      "paired_baseline": "uo_rf_baseline.joblib",
+      "filename": "u_current_model.joblib",
+      "sha256": "33C8E722556684E22EC049E9A4C8FC7E7AB38B5AD1CBBFA48D3BEBD028760071",
+      "file_size_bytes": 134850561,
+      "file_size_mb": 128.6,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 132688,
+      "total_tree_nodes": 1872468,
+      "leaf_value_stats": {
+        "total_leaves": 936284,
+        "min": -1.165563,
+        "p01": -0.58062,
+        "p05": -0.361543,
+        "median": 0.014954,
+        "mean": 0.037437,
+        "std": 0.269457,
+        "p95": 0.526139,
+        "p99": 0.89938,
+        "max": 1.92938
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.208333,
+          "median_split": 9.083333,
+          "p99_split": 14.75,
+          "max_split": 14.875,
+          "split_count": 114982
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.458336,
+          "median_split": 85.125,
+          "p99_split": 91.583332,
+          "max_split": 91.875,
+          "split_count": 126649
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 14.638605,
+          "p99_split": 592.32785,
+          "max_split": 832.836212,
+          "split_count": 40748
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 153.5,
+          "median_split": 258.5,
+          "p99_split": 361.5,
+          "max_split": 364.5,
+          "split_count": 136678
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 9.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 5828,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 2.5,
+          "p01_split": 2.5,
+          "median_split": 2.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 1785,
+          "unique_thresholds": [
+            2.5,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4287.5,
+          "p01_split": -4164.0,
+          "median_split": -3519.0,
+          "p99_split": -49.0,
+          "max_split": 16.0,
+          "split_count": 98489
+        },
+        "chl": {
+          "min_split": 0.002622,
+          "p01_split": 0.002624,
+          "median_split": 0.115788,
+          "p99_split": 0.578309,
+          "max_split": 0.855944,
+          "split_count": 66412
+        },
+        "o2": {
+          "min_split": 0.701946,
+          "p01_split": 1.147087,
+          "median_split": 198.538185,
+          "p99_split": 204.545688,
+          "max_split": 217.42363,
+          "split_count": 77698
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 1.3e-05,
+          "median_split": 0.00546,
+          "p99_split": 38.826567,
+          "max_split": 39.854788,
+          "split_count": 66708
+        },
+        "po4": {
+          "min_split": 4.2e-05,
+          "p01_split": 7.1e-05,
+          "median_split": 0.073684,
+          "p99_split": 2.898452,
+          "max_split": 2.999424,
+          "split_count": 69428
+        },
+        "si": {
+          "min_split": 0.71861,
+          "p01_split": 1.657149,
+          "median_split": 2.901053,
+          "p99_split": 75.251276,
+          "max_split": 90.116997,
+          "split_count": 75187
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.000175,
+          "median_split": 3.87727,
+          "p99_split": 31.527172,
+          "max_split": 63.058121,
+          "split_count": 55592
+        }
+      },
+      "feature_importances": {
+        "day_of_year": 0.219159,
+        "latitude": 0.205766,
+        "longitude": 0.181305,
+        "elevation": 0.096685,
+        "si": 0.067261,
+        "po4": 0.053368,
+        "depth": 0.045645,
+        "o2": 0.043224,
+        "nppv": 0.029192,
+        "chl": 0.028209,
+        "no3": 0.024811,
+        "month": 0.00386,
+        "season": 0.001515
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 101.88,
+        "mmap_load_sec": 0.8316
+      }
+    },
+    "uo_rf_baseline": {
+      "id": "uo_rf_baseline",
+      "display_name": "Eastward Ocean Current (RF Baseline)",
+      "short_name": "uo_base",
+      "variable": "uo",
+      "category": "physical",
+      "role": "baseline",
+      "unit": "m/s",
+      "unit_verified_note": "Baseline RF model trained on 94,880 samples (vs. 132,688 in u_current_model.joblib).",
+      "description": "Earlier Random Forest baseline for eastward ocean current velocity.",
+      "paired_primary": "u_current_model.joblib",
+      "filename": "uo_rf_baseline.joblib",
+      "sha256": "F7D0A13DDFEC6164B5565951349548C9011A16DFA0915738144F30728AE5B9EC",
+      "file_size_bytes": 100871313,
+      "file_size_mb": 96.2,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 94880,
+      "total_tree_nodes": 1400534,
+      "leaf_value_stats": {
+        "total_leaves": 700317,
+        "min": -1.07532,
+        "p01": -0.529887,
+        "p05": -0.31312,
+        "median": 0.048097,
+        "mean": 0.088153,
+        "std": 0.285435,
+        "p95": 0.624104,
+        "p99": 0.990724,
+        "max": 1.92938
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.208333,
+          "median_split": 9.208333,
+          "p99_split": 14.791667,
+          "max_split": 14.875,
+          "split_count": 82955
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.458336,
+          "median_split": 85.166668,
+          "p99_split": 91.541668,
+          "max_split": 91.875,
+          "split_count": 91372
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 12.43607,
+          "p99_split": 497.513321,
+          "max_split": 832.836212,
+          "split_count": 31167
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 153.0,
+          "median_split": 209.0,
+          "p99_split": 271.5,
+          "max_split": 272.5,
+          "split_count": 99664
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 7.5,
+          "p99_split": 8.5,
+          "max_split": 8.5,
+          "split_count": 3746,
+          "unique_thresholds": [
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5
+          ]
+        },
+        "season": {
+          "min_split": 2.5,
+          "p01_split": 2.5,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 1366,
+          "unique_thresholds": [
+            2.5,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4299.0,
+          "p01_split": -4131.0,
+          "median_split": -3510.0,
+          "p99_split": -50.425,
+          "max_split": 12.5,
+          "split_count": 72186
+        },
+        "chl": {
+          "min_split": 0.002624,
+          "p01_split": 0.002626,
+          "median_split": 0.113783,
+          "p99_split": 0.550069,
+          "max_split": 0.778011,
+          "split_count": 51234
+        },
+        "o2": {
+          "min_split": 1.0011,
+          "p01_split": 1.176578,
+          "median_split": 198.43214,
+          "p99_split": 205.68209,
+          "max_split": 214.709358,
+          "split_count": 60262
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 1.4e-05,
+          "median_split": 0.003318,
+          "p99_split": 37.113015,
+          "max_split": 39.770473,
+          "split_count": 51388
+        },
+        "po4": {
+          "min_split": 2.6e-05,
+          "p01_split": 7.2e-05,
+          "median_split": 0.057587,
+          "p99_split": 2.880248,
+          "max_split": 3.000368,
+          "split_count": 53213
+        },
+        "si": {
+          "min_split": 0.747356,
+          "p01_split": 1.621387,
+          "median_split": 2.919341,
+          "p99_split": 64.087617,
+          "max_split": 90.122677,
+          "split_count": 57348
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.000542,
+          "median_split": 3.776693,
+          "p99_split": 34.627604,
+          "max_split": 72.539707,
+          "split_count": 44316
+        }
+      },
+      "feature_importances": {
+        "latitude": 0.201058,
+        "day_of_year": 0.196648,
+        "longitude": 0.168765,
+        "elevation": 0.083378,
+        "o2": 0.065681,
+        "depth": 0.062597,
+        "si": 0.057177,
+        "po4": 0.054369,
+        "chl": 0.053755,
+        "no3": 0.027081,
+        "nppv": 0.023715,
+        "month": 0.004324,
+        "season": 0.001451
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 104.36,
+        "mmap_load_sec": 0.7085
+      }
+    },
+    "v_current": {
+      "id": "v_current",
+      "display_name": "Northward Ocean Current",
+      "short_name": "vo",
+      "variable": "vo",
+      "category": "physical",
+      "role": "primary",
+      "unit": "m/s",
+      "unit_verified_note": "Inferred from Copernicus vo standard unit and recovered leaf range [-1.56, 1.99].",
+      "description": "Meridional (northward) ocean current velocity estimated from spatiotemporal, bathymetric, and biogeochemical features.",
+      "paired_baseline": "vo_rf_baseline.joblib",
+      "filename": "v_current_model.joblib",
+      "sha256": "45E39D68BDD07E84A66DC2FE4D1088DDEDA06B41B14733CF49055D9ED6A2453E",
+      "file_size_bytes": 97350369,
+      "file_size_mb": 92.84,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 132688,
+      "total_tree_nodes": 1351632,
+      "leaf_value_stats": {
+        "total_leaves": 675866,
+        "min": -1.554918,
+        "p01": -0.78742,
+        "p05": -0.490941,
+        "median": -0.011782,
+        "mean": -0.008166,
+        "std": 0.299094,
+        "p95": 0.489589,
+        "p99": 0.797482,
+        "max": 1.986348
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.25,
+          "median_split": 9.625,
+          "p99_split": 14.708333,
+          "max_split": 14.875,
+          "split_count": 75388
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.291668,
+          "median_split": 84.791668,
+          "p99_split": 91.625,
+          "max_split": 91.875,
+          "split_count": 84480
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 17.53298,
+          "p99_split": 417.075363,
+          "max_split": 832.836212,
+          "split_count": 29712
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 154.0,
+          "median_split": 263.0,
+          "p99_split": 362.0,
+          "max_split": 364.5,
+          "split_count": 103137
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 8.5,
+          "p99_split": 11.5,
+          "max_split": 11.5,
+          "split_count": 5185,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5
+          ]
+        },
+        "season": {
+          "min_split": 1.5,
+          "p01_split": 2.0,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 2234,
+          "unique_thresholds": [
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4303.0,
+          "p01_split": -4140.0,
+          "median_split": -3454.0,
+          "p99_split": -23.5,
+          "max_split": 16.0,
+          "split_count": 67373
+        },
+        "chl": {
+          "min_split": 0.002622,
+          "p01_split": 0.002625,
+          "median_split": 0.12283,
+          "p99_split": 0.576168,
+          "max_split": 0.915047,
+          "split_count": 48747
+        },
+        "o2": {
+          "min_split": 1.000898,
+          "p01_split": 1.109133,
+          "median_split": 199.058258,
+          "p99_split": 206.213145,
+          "max_split": 215.631546,
+          "split_count": 55881
+        },
+        "no3": {
+          "min_split": 1e-06,
+          "p01_split": 8e-06,
+          "median_split": 0.004142,
+          "p99_split": 32.383718,
+          "max_split": 39.790901,
+          "split_count": 46322
+        },
+        "po4": {
+          "min_split": 4.2e-05,
+          "p01_split": 5.8e-05,
+          "median_split": 0.066293,
+          "p99_split": 2.850098,
+          "max_split": 2.999193,
+          "split_count": 52617
+        },
+        "si": {
+          "min_split": 0.4714,
+          "p01_split": 1.662725,
+          "median_split": 2.735125,
+          "p99_split": 48.958806,
+          "max_split": 90.115074,
+          "split_count": 60618
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.002215,
+          "median_split": 4.46171,
+          "p99_split": 33.28611,
+          "max_split": 68.408485,
+          "split_count": 44072
+        }
+      },
+      "feature_importances": {
+        "day_of_year": 0.226647,
+        "longitude": 0.217543,
+        "latitude": 0.141929,
+        "elevation": 0.093286,
+        "si": 0.090322,
+        "po4": 0.056572,
+        "o2": 0.04246,
+        "chl": 0.038399,
+        "nppv": 0.028222,
+        "no3": 0.027906,
+        "depth": 0.020318,
+        "season": 0.01121,
+        "month": 0.005185
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 68.06,
+        "mmap_load_sec": 0.6309
+      }
+    },
+    "vo_rf_baseline": {
+      "id": "vo_rf_baseline",
+      "display_name": "Northward Ocean Current (RF Baseline)",
+      "short_name": "vo_base",
+      "variable": "vo",
+      "category": "physical",
+      "role": "baseline",
+      "unit": "m/s",
+      "unit_verified_note": "Baseline RF model trained on 94,880 samples (vs. 132,688 in v_current_model.joblib).",
+      "description": "Earlier Random Forest baseline for northward ocean current velocity.",
+      "paired_primary": "v_current_model.joblib",
+      "filename": "vo_rf_baseline.joblib",
+      "sha256": "6A6D347453D1128A7C776845430DF1C97AAA0C80E2ADB72B52DF0BB155B3BEF9",
+      "file_size_bytes": 91582161,
+      "file_size_mb": 87.34,
+      "estimator_class": "RandomForestRegressor",
+      "estimator_module": "sklearn.ensemble._forest",
+      "is_pipeline": false,
+      "preprocessing": null,
+      "serialized_sklearn_version": "1.7.2",
+      "mmap_supported": true,
+      "n_features_in": 13,
+      "feature_names_in": [
+        "latitude",
+        "longitude",
+        "depth",
+        "day_of_year",
+        "month",
+        "season",
+        "elevation",
+        "chl",
+        "o2",
+        "no3",
+        "po4",
+        "si",
+        "nppv"
+      ],
+      "n_outputs": 1,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "criterion": "squared_error",
+        "max_depth": 15,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "oob_score": false,
+        "random_state": 42
+      },
+      "training_samples_count": 94880,
+      "total_tree_nodes": 1271518,
+      "leaf_value_stats": {
+        "total_leaves": 635809,
+        "min": -1.558072,
+        "p01": -0.709454,
+        "p05": -0.423353,
+        "median": -0.011292,
+        "mean": -0.004378,
+        "std": 0.268332,
+        "p95": 0.452895,
+        "p99": 0.747297,
+        "max": 1.839045
+      },
+      "feature_split_bounds": {
+        "latitude": {
+          "min_split": 5.125,
+          "p01_split": 5.208333,
+          "median_split": 9.625,
+          "p99_split": 14.75,
+          "max_split": 14.875,
+          "split_count": 69154
+        },
+        "longitude": {
+          "min_split": 80.125,
+          "p01_split": 80.375,
+          "median_split": 85.125,
+          "p99_split": 91.708332,
+          "max_split": 91.875,
+          "split_count": 82686
+        },
+        "depth": {
+          "min_split": 2.093522,
+          "p01_split": 2.093522,
+          "median_split": 17.152815,
+          "p99_split": 429.60817,
+          "max_split": 832.836212,
+          "split_count": 27483
+        },
+        "day_of_year": {
+          "min_split": 151.5,
+          "p01_split": 153.5,
+          "median_split": 210.5,
+          "p99_split": 271.0,
+          "max_split": 272.5,
+          "split_count": 99691
+        },
+        "month": {
+          "min_split": 5.5,
+          "p01_split": 5.5,
+          "median_split": 7.5,
+          "p99_split": 8.5,
+          "max_split": 8.5,
+          "split_count": 3894,
+          "unique_thresholds": [
+            5.5,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5
+          ]
+        },
+        "season": {
+          "min_split": 2.5,
+          "p01_split": 2.5,
+          "median_split": 3.5,
+          "p99_split": 3.5,
+          "max_split": 3.5,
+          "split_count": 1335,
+          "unique_thresholds": [
+            2.5,
+            3.5
+          ]
+        },
+        "elevation": {
+          "min_split": -4303.0,
+          "p01_split": -4149.47,
+          "median_split": -3475.0,
+          "p99_split": -27.0,
+          "max_split": 16.0,
+          "split_count": 64307
+        },
+        "chl": {
+          "min_split": 0.002624,
+          "p01_split": 0.002626,
+          "median_split": 0.117734,
+          "p99_split": 0.560389,
+          "max_split": 0.838973,
+          "split_count": 48385
+        },
+        "o2": {
+          "min_split": 1.001217,
+          "p01_split": 1.053814,
+          "median_split": 198.399857,
+          "p99_split": 206.38741,
+          "max_split": 215.398026,
+          "split_count": 52404
+        },
+        "no3": {
+          "min_split": 2e-06,
+          "p01_split": 1.8e-05,
+          "median_split": 0.004223,
+          "p99_split": 36.555513,
+          "max_split": 39.855465,
+          "split_count": 43615
+        },
+        "po4": {
+          "min_split": 4.3e-05,
+          "p01_split": 5.6e-05,
+          "median_split": 0.069235,
+          "p99_split": 2.901055,
+          "max_split": 2.998253,
+          "split_count": 48211
+        },
+        "si": {
+          "min_split": 0.492325,
+          "p01_split": 1.612002,
+          "median_split": 2.915683,
+          "p99_split": 64.460821,
+          "max_split": 90.722122,
+          "split_count": 53513
+        },
+        "nppv": {
+          "min_split": 0.0,
+          "p01_split": 0.000867,
+          "median_split": 4.024773,
+          "p99_split": 34.89046,
+          "max_split": 64.985289,
+          "split_count": 41031
+        }
+      },
+      "feature_importances": {
+        "longitude": 0.238755,
+        "day_of_year": 0.204469,
+        "latitude": 0.161364,
+        "si": 0.087525,
+        "elevation": 0.081721,
+        "po4": 0.060647,
+        "chl": 0.047622,
+        "o2": 0.042361,
+        "nppv": 0.028777,
+        "no3": 0.028001,
+        "depth": 0.013191,
+        "month": 0.004423,
+        "season": 0.001145
+      },
+      "evaluation_metrics": null,
+      "evaluation_metrics_note": "No held-out evaluation metrics (R\u00b2, MAE, RMSE), OOB scores, or training datasets were present in the recovered artifacts.",
+      "verified": true,
+      "verification_checks": {
+        "loads_cleanly": true,
+        "single_prediction_finite": true,
+        "batch_prediction_finite": true,
+        "numpy_matches_dataframe": true,
+        "single_latency_ms": 97.05,
+        "mmap_load_sec": 0.6441
+      }
+    }
+  }
+}
