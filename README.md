@@ -31,19 +31,6 @@
 
 ---
 
-## How It Works
-
-```mermaid
-flowchart LR
-    A["4 Inputs<br/>(Date, Depth, Lat, Lon)"] --> B["Optional Nearest Station<br/>(CSV / Manual Seed)"]
-    B --> C["6 Biogeochemical RF Models<br/>(chl, o2, no3, po4, si, nppv)"]
-    C --> D["4 Physical RF Models<br/>(thetao, so, uo, vo)"]
-    D -->|"Repeat until converged"| C
-    D --> E["All 10 Ocean Parameters<br/>+ Current Vector, Maps & Profiles"]
-```
-
----
-
 ## Verified Accuracy
 
 ### 1. Independent Real-World Validation — Indian Argo Floats
